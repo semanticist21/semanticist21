@@ -1,0 +1,21 @@
+name: YourTomo
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yourtomo
+
+jobs:
+  pet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: knowprasad/YourTomo@988c75ee4f1ad5374d3ca692db4b307761776067 # v1
+        with:
+          timezone-offset-minutes: '540'
